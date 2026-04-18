@@ -1,0 +1,47 @@
+-- ============================================================
+-- GOOGLE OAUTH SETUP INSTRUCTIONS
+-- ============================================================
+-- These steps must be done manually in the Supabase Dashboard
+-- and Google Cloud Console. They cannot be done via SQL.
+--
+-- STEP 1: GOOGLE CLOUD CONSOLE
+-- ---------------------------------------------------------------
+-- 1. Go to: https://console.cloud.google.com/
+-- 2. Create a new project or select your existing one.
+-- 3. Navigate to: APIs & Services > Credentials
+-- 4. Click "Create Credentials" > "OAuth 2.0 Client IDs"
+-- 5. Set Application Type to "Web application"
+-- 6. Under "Authorized redirect URIs", add:
+--      https://pfzsahqoqchfyecsjosw.supabase.co/auth/v1/callback
+-- 7. Copy your "Client ID" and "Client Secret".
+--
+-- STEP 2: SUPABASE DASHBOARD
+-- ---------------------------------------------------------------
+-- 1. Go to: https://supabase.com/dashboard/project/pfzsahqoqchfyecsjosw
+-- 2. Navigate to: Authentication > Providers
+-- 3. Find "Google" and click to expand it.
+-- 4. Toggle "Enable" to ON.
+-- 5. Paste your Google Client ID and Client Secret.
+-- 6. Save.
+--
+-- STEP 3: EXPO APP CONFIGURATION
+-- ---------------------------------------------------------------
+-- For Expo Go, add this to app.json under expo.scheme:
+--   "scheme": "clarity"  <-- already set!
+--
+-- For production (after creating a development build), also add:
+--   iOS: bundleIdentifier (e.g. "com.yourname.clarity")
+--   Android: package (e.g. "com.yourname.clarity")
+--
+-- The app code is already prepared in providers/AuthProvider.tsx
+-- to handle the Google sign-in deep link redirect.
+--
+-- ⚠️ NOTE: Google OAuth requires a development build (not Expo Go).
+-- Run: npx expo run:ios  or  npx expo run:android
+-- Or use EAS Build: npx eas build --platform ios --profile development
+-- ============================================================
+
+-- NO SQL to run here — this file is documentation only.
+-- The handle_new_user() trigger in 001_core_schema.sql already
+-- handles profile creation for Google OAuth users automatically,
+-- by reading full_name and avatar_url from raw_user_meta_data.
